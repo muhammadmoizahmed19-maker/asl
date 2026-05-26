@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-8">
+    <!-- New Practice Session Button -->
+    <div class="flex justify-end">
+        <a href="/practice" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium">
+            <i class="fas fa-plus"></i>
+            New Practice Session
+        </a>
+    </div>
+
+    <!-- Continue Practicing Section -->
+    <section>
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xl font-semibold text-gray-800">Continue Practicing</h3>
+            <a href="#" onclick="showToast('All sessions loaded!')" class="text-emerald-600 hover:text-emerald-700 font-medium">View All</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="card bg-white p-6 hover:shadow-lg transition-shadow cursor-pointer" onclick="showToast('Resuming Medical Terminology session...')">
+                <div class="video-container h-48 mb-4 flex items-center justify-center">
+                    <i class="fas fa-play-circle text-6xl text-emerald-500"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">Medical Terminology</h4>
+                <p class="text-sm text-gray-500 mb-4">25 min • 75% complete</p>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-emerald-500 h-2 rounded-full" style="width: 75%"></div>
+                </div>
+            </div>
+            <div class="card bg-white p-6 hover:shadow-lg transition-shadow cursor-pointer" onclick="showToast('Resuming Everyday Conversations session...')">
+                <div class="video-container h-48 mb-4 flex items-center justify-center">
+                    <i class="fas fa-play-circle text-6xl text-emerald-500"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">Everyday Conversations</h4>
+                <p class="text-sm text-gray-500 mb-4">18 min • 40% complete</p>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-emerald-500 h-2 rounded-full" style="width: 40%"></div>
+                </div>
+            </div>
+            <div class="card bg-white p-6 hover:shadow-lg transition-shadow cursor-pointer" onclick="showToast('Resuming Educational Settings session...')">
+                <div class="video-container h-48 mb-4 flex items-center justify-center">
+                    <i class="fas fa-play-circle text-6xl text-emerald-500"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">Educational Settings</h4>
+                <p class="text-sm text-gray-500 mb-4">32 min • 10% complete</p>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-emerald-500 h-2 rounded-full" style="width: 10%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Recent Feedback Section -->
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-semibold text-gray-800">Recent Feedback</h3>
+                <a href="#" onclick="showToast('All feedback loaded!')" class="text-emerald-600 hover:text-emerald-700 font-medium">View All</a>
+            </div>
+            <div class="space-y-4">
+                <div class="card bg-white p-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold shrink-0">
+                            SA
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="font-medium text-gray-800">Sarah Anderson</p>
+                                <span class="text-xs text-gray-500">2 hours ago</span>
+                            </div>
+                            <p class="text-gray-600 mb-3">Great job on the finger spelling! Your pace is perfect.</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="toggleLike(this)" class="text-emerald-600 hover:bg-emerald-50 p-2 rounded-lg">
+                                    <i class="fas fa-thumbs-up"></i>
+                                </button>
+                                <button onclick="toggleHeart(this)" class="text-gray-500 hover:bg-gray-100 p-2 rounded-lg">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button onclick="showToast('Reply feature coming soon!')" class="text-gray-500 hover:bg-gray-100 p-2 rounded-lg">
+                                    <i class="fas fa-reply"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card bg-white p-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-semibold shrink-0">
+                            MK
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="font-medium text-gray-800">Mike Kim</p>
+                                <span class="text-xs text-gray-500">Yesterday</span>
+                            </div>
+                            <p class="text-gray-600 mb-3">Try to work on your facial expressions for questions.</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="toggleLike(this)" class="text-emerald-600 hover:bg-emerald-50 p-2 rounded-lg">
+                                    <i class="fas fa-thumbs-up"></i>
+                                </button>
+                                <button onclick="toggleHeart(this)" class="text-gray-500 hover:bg-gray-100 p-2 rounded-lg">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button onclick="showToast('Reply feature coming soon!')" class="text-gray-500 hover:bg-gray-100 p-2 rounded-lg">
+                                    <i class="fas fa-reply"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Active Groups Section -->
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-semibold text-gray-800">Active Groups</h3>
+                <a href="/groups" class="text-emerald-600 hover:text-emerald-700 font-medium">View All</a>
+            </div>
+            <div class="space-y-4">
+                <div class="card bg-white p-6 hover:shadow-md transition-shadow cursor-pointer" onclick="window.location.href='/groups'">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-semibold text-gray-800">Beginner Interpreters</h4>
+                        <span class="text-xs bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">Active</span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4">12 members • 3 new sessions this week</p>
+                    <div class="flex -space-x-2">
+                        <div class="w-8 h-8 rounded-full bg-emerald-100 border-2 border-white flex items-center justify-center text-emerald-600 text-xs font-semibold">JD</div>
+                        <div class="w-8 h-8 rounded-full bg-blue-100 border-2 border-white flex items-center justify-center text-blue-600 text-xs font-semibold">SA</div>
+                        <div class="w-8 h-8 rounded-full bg-purple-100 border-2 border-white flex items-center justify-center text-purple-600 text-xs font-semibold">MK</div>
+                        <div class="w-8 h-8 rounded-full bg-gray-100 border-2 border-white flex items-center justify-center text-gray-600 text-xs font-semibold">+9</div>
+                    </div>
+                </div>
+                <div class="card bg-white p-6 hover:shadow-md transition-shadow cursor-pointer" onclick="window.location.href='/groups'">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-semibold text-gray-800">Medical Interpreters</h4>
+                        <span class="text-xs bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">Active</span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4">8 members • 1 new session this week</p>
+                    <div class="flex -space-x-2">
+                        <div class="w-8 h-8 rounded-full bg-emerald-100 border-2 border-white flex items-center justify-center text-emerald-600 text-xs font-semibold">JD</div>
+                        <div class="w-8 h-8 rounded-full bg-pink-100 border-2 border-white flex items-center justify-center text-pink-600 text-xs font-semibold">LM</div>
+                        <div class="w-8 h-8 rounded-full bg-gray-100 border-2 border-white flex items-center justify-center text-gray-600 text-xs font-semibold">+6</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Notifications Preview -->
+    <section>
+        <h3 class="text-xl font-semibold text-gray-800 mb-6">Recent Notifications</h3>
+        <div class="card bg-white p-6">
+            <div class="space-y-4">
+                <div class="flex items-center gap-4 p-4 hover:bg-gray-50 rounded-xl cursor-pointer" onclick="window.location.href='/notifications'">
+                    <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-medium text-gray-800">New feedback on your last session</p>
+                        <p class="text-sm text-gray-500">10 minutes ago</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-4 hover:bg-gray-50 rounded-xl cursor-pointer" onclick="window.location.href='/notifications'">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-medium text-gray-800">You've been invited to "Advanced Practice" group</p>
+                        <p class="text-sm text-gray-500">1 hour ago</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-4 hover:bg-gray-50 rounded-xl cursor-pointer" onclick="window.location.href='/notifications'">
+                    <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+                        <i class="fas fa-reply"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-medium text-gray-800">Sarah replied to your comment</p>
+                        <p class="text-sm text-gray-500">3 hours ago</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    function toggleLike(btn) {
+        btn.classList.toggle('text-emerald-600');
+        btn.classList.toggle('text-gray-500');
+        showToast('Liked!');
+    }
+
+    function toggleHeart(btn) {
+        const icon = btn.querySelector('i');
+        icon.classList.toggle('fas');
+        icon.classList.toggle('far');
+        btn.classList.toggle('text-red-500');
+        btn.classList.toggle('text-gray-500');
+        showToast('Added to favorites!');
+    }
+</script>
+{% endblock %}

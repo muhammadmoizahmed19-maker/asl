@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="flex items-center justify-between">
+        <h3 class="text-2xl font-semibold text-gray-800">Notifications</h3>
+        <button onclick="markAllRead()" class="text-emerald-600 hover:text-emerald-700 font-medium">
+            Mark all as read
+        </button>
+    </div>
+
+    <div class="card bg-white">
+        <div class="divide-y divide-gray-200">
+            <div class="p-6 hover:bg-gray-50 flex items-start gap-4 bg-emerald-50" id="notif-1">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
+                    <i class="fas fa-comment"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                        <p class="font-semibold text-gray-800">New feedback on your session</p>
+                        <span class="text-xs text-gray-500">10 minutes ago</span>
+                    </div>
+                    <p class="text-gray-600 mb-3">Sarah Anderson left feedback on your "Medical Terminology" practice session</p>
+                    <button onclick="showToast('Opening feedback...')" class="text-emerald-600 hover:text-emerald-700 font-medium text-sm">View Feedback</button>
+                </div>
+            </div>
+
+            <div class="p-6 hover:bg-gray-50 flex items-start gap-4 bg-emerald-50" id="notif-2">
+                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shrink-0">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                        <p class="font-semibold text-gray-800">Group invitation</p>
+                        <span class="text-xs text-gray-500">1 hour ago</span>
+                    </div>
+                    <p class="text-gray-600 mb-3">You've been invited to join "Advanced Practice" group</p>
+                    <div class="flex gap-3">
+                        <button onclick="acceptInvite('notif-2')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium">Accept</button>
+                        <button onclick="declineInvite('notif-2')" class="border border-gray-300 px-4 py-2 rounded-lg text-sm font-medium text-gray-700">Decline</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 hover:bg-gray-50 flex items-start gap-4" id="notif-3">
+                <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 shrink-0">
+                    <i class="fas fa-reply"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                        <p class="font-semibold text-gray-800">Comment reply</p>
+                        <span class="text-xs text-gray-500">3 hours ago</span>
+                    </div>
+                    <p class="text-gray-600">Sarah replied to your comment on "Everyday Conversations"</p>
+                </div>
+            </div>
+
+            <div class="p-6 hover:bg-gray-50 flex items-start gap-4" id="notif-4">
+                <div class="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center text-pink-600 shrink-0">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                        <p class="font-semibold text-gray-800">New likes</p>
+                        <span class="text-xs text-gray-500">Yesterday</span>
+                    </div>
+                    <p class="text-gray-600">Your practice session received 5 new likes</p>
+                </div>
+            </div>
+
+            <div class="p-6 hover:bg-gray-50 flex items-start gap-4" id="notif-5">
+                <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600 shrink-0">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                        <p class="font-semibold text-gray-800">Group practice reminder</p>
+                        <span class="text-xs text-gray-500">2 days ago</span>
+                    </div>
+                    <p class="text-gray-600">Beginner Interpreters group has a practice session scheduled for Saturday</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function markAllRead() {
+        document.querySelectorAll('[id^="notif-"]').forEach(notif => {
+            notif.classList.remove('bg-emerald-50');
+        });
+        showToast('All notifications marked as read!');
+    }
+
+    function acceptInvite(id) {
+        const notif = document.getElementById(id);
+        notif.classList.remove('bg-emerald-50');
+        showToast('Invite accepted!');
+    }
+
+    function declineInvite(id) {
+        const notif = document.getElementById(id);
+        notif.style.display = 'none';
+        showToast('Invite declined!');
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="flex items-center justify-between">
+        <h3 class="text-2xl font-semibold text-gray-800">My Groups</h3>
+        <button onclick="showToast('Create group feature coming soon!')" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium">
+            <i class="fas fa-plus"></i>
+            Create Group
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="card bg-white p-6 hover:shadow-lg transition-shadow">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600">
+                    <i class="fas fa-users text-xl"></i>
+                </div>
+                <button onclick="showToast('Group options!')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-ellipsis-h"></i>
+                </button>
+            </div>
+            <h4 class="font-semibold text-gray-800 text-lg mb-2">Beginner Interpreters</h4>
+            <p class="text-gray-500 text-sm mb-4">A space for new interpreters to practice and learn together</p>
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex -space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-emerald-100 border-2 border-white flex items-center justify-center text-emerald-600 text-xs font-semibold">JD</div>
+                    <div class="w-8 h-8 rounded-full bg-blue-100 border-2 border-white flex items-center justify-center text-blue-600 text-xs font-semibold">SA</div>
+                    <div class="w-8 h-8 rounded-full bg-purple-100 border-2 border-white flex items-center justify-center text-purple-600 text-xs font-semibold">MK</div>
+                    <div class="w-8 h-8 rounded-full bg-gray-100 border-2 border-white flex items-center justify-center text-gray-600 text-xs font-semibold">+9</div>
+                </div>
+                <span class="text-xs text-gray-500">12 members</span>
+            </div>
+            <button onclick="showToast('Opening group...')" class="w-full btn-primary py-2 rounded-lg font-medium">
+                View Group
+            </button>
+        </div>
+
+        <div class="card bg-white p-6 hover:shadow-lg transition-shadow">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600">
+                    <i class="fas fa-hospital text-xl"></i>
+                </div>
+                <button onclick="showToast('Group options!')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-ellipsis-h"></i>
+                </button>
+            </div>
+            <h4 class="font-semibold text-gray-800 text-lg mb-2">Medical Interpreters</h4>
+            <p class="text-gray-500 text-sm mb-4">Practice medical terminology and hospital settings</p>
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex -space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-emerald-100 border-2 border-white flex items-center justify-center text-emerald-600 text-xs font-semibold">JD</div>
+                    <div class="w-8 h-8 rounded-full bg-pink-100 border-2 border-white flex items-center justify-center text-pink-600 text-xs font-semibold">LM</div>
+                    <div class="w-8 h-8 rounded-full bg-gray-100 border-2 border-white flex items-center justify-center text-gray-600 text-xs font-semibold">+6</div>
+                </div>
+                <span class="text-xs text-gray-500">8 members</span>
+            </div>
+            <button onclick="showToast('Opening group...')" class="w-full btn-primary py-2 rounded-lg font-medium">
+                View Group
+            </button>
+        </div>
+
+        <div class="card bg-white p-6 hover:shadow-lg transition-shadow border-2 border-dashed border-gray-300 flex flex-col items-center justify-center cursor-pointer" onclick="showToast('Join group feature coming soon!')">
+            <div class="w-12 h-12 rounded-2xl bg-gray-100 flex items-center justify-center text-gray-400 mb-4">
+                <i class="fas fa-plus text-xl"></i>
+            </div>
+            <h4 class="font-semibold text-gray-600 text-lg mb-2">Join a Group</h4>
+            <p class="text-gray-400 text-sm text-center">Enter an invite code or discover public groups</p>
+        </div>
+    </div>
+
+    <!-- Group Discussion Example -->
+    <section class="card bg-white p-8 mt-8">
+        <div class="flex items-center gap-4 mb-6 pb-6 border-b border-gray-200">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600">
+                <i class="fas fa-users text-2xl"></i>
+            </div>
+            <div>
+                <h3 class="text-xl font-semibold text-gray-800">Beginner Interpreters</h3>
+                <p class="text-gray-500 text-sm">General discussion</p>
+            </div>
+        </div>
+
+        <div class="space-y-6 mb-6" id="chat-messages">
+            <div class="flex gap-4">
+                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold shrink-0">
+                    SA
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="font-medium text-gray-800">Sarah Anderson</span>
+                        <span class="text-xs text-gray-500">10:30 AM</span>
+                    </div>
+                    <div class="bg-gray-100 rounded-2xl rounded-tl-none p-4">
+                        <p class="text-gray-700">Hey everyone! I just uploaded a new practice session on greetings. Would love some feedback! 👋</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-semibold shrink-0">
+                    MK
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="font-medium text-gray-800">Mike Kim</span>
+                        <span class="text-xs text-gray-500">10:45 AM</span>
+                    </div>
+                    <div class="bg-gray-100 rounded-2xl rounded-tl-none p-4">
+                        <p class="text-gray-700">Great! I'll check it out tonight. Could you also take a look at my medical terminology session? 📋</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-semibold shrink-0">
+                    JD
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="font-medium text-gray-800">John Doe</span>
+                        <span class="text-xs text-gray-500">11:00 AM</span>
+                    </div>
+                    <div class="bg-emerald-100 rounded-2xl rounded-tl-none p-4">
+                        <p class="text-gray-700">Sure! I'll give feedback on both. Let's plan a group practice session this weekend? 🎯</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex gap-4">
+            <input type="text" id="message-input" placeholder="Type a message..." class="flex-1 px-4 py-3 bg-gray-100 border-none rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <button onclick="sendMessage()" class="btn-primary px-6 py-3 rounded-xl font-medium">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </section>
+</div>
+
+<script>
+    function sendMessage() {
+        const input = document.getElementById('message-input');
+        const messageText = input.value.trim();
+        if (messageText) {
+            const chatMessages = document.getElementById('chat-messages');
+            const now = new Date();
+            const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            
+            const newMessage = document.createElement('div');
+            newMessage.className = 'flex gap-4';
+            newMessage.innerHTML = `
+                <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-semibold shrink-0">
+                    JD
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="font-medium text-gray-800">John Doe</span>
+                        <span class="text-xs text-gray-500">${time}</span>
+                    </div>
+                    <div class="bg-emerald-100 rounded-2xl rounded-tl-none p-4">
+                        <p class="text-gray-700">${messageText}</p>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(newMessage);
+            input.value = '';
+            showToast('Message sent!');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    }
+
+    document.getElementById('message-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+</script>
+{% endblock %}

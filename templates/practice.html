@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-8">
+    <!-- Upload/Link Section -->
+    <section class="card bg-white p-8">
+        <h3 class="text-xl font-semibold text-gray-800 mb-6">Start New Practice Session</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-emerald-500 hover:bg-emerald-50 transition-colors cursor-pointer" onclick="document.getElementById('file-input').click()">
+                <input type="file" id="file-input" accept="video/*" class="hidden" onchange="handleFileUpload(event)">
+                <i class="fas fa-cloud-upload-alt text-5xl text-gray-400 mb-4 hover:text-emerald-500"></i>
+                <h4 class="font-semibold text-gray-800 mb-2">Upload Video</h4>
+                <p class="text-sm text-gray-500">MP4, MOV, AVI up to 500MB</p>
+            </div>
+            <div class="border-2 border-dashed border-emerald-500 rounded-xl p-8 text-center hover:bg-emerald-50 transition-colors cursor-pointer bg-emerald-50" onclick="loadSampleVideo()">
+                <i class="fas fa-play-circle text-5xl text-emerald-500 mb-4"></i>
+                <h4 class="font-semibold text-emerald-700 mb-2">Use Sample</h4>
+                <p class="text-sm text-emerald-600">Demo ASL video</p>
+            </div>
+            <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-emerald-500 hover:bg-emerald-50 transition-colors cursor-pointer" onclick="showToast('YouTube link feature coming soon!')">
+                <i class="fab fa-youtube text-5xl text-gray-400 mb-4 hover:text-emerald-500"></i>
+                <h4 class="font-semibold text-gray-800 mb-2">YouTube Link</h4>
+                <p class="text-sm text-gray-500">Paste YouTube URL</p>
+            </div>
+            <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-emerald-500 hover:bg-emerald-50 transition-colors cursor-pointer" onclick="showToast('External link feature coming soon!')">
+                <i class="fas fa-link text-5xl text-gray-400 mb-4 hover:text-emerald-500"></i>
+                <h4 class="font-semibold text-gray-800 mb-2">External Link</h4>
+                <p class="text-sm text-gray-500">Import any video</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Players Section -->
+    <section>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Stimulus Video -->
+            <div class="card bg-white p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="font-semibold text-gray-800">
+                        <i class="fas fa-video mr-2 text-emerald-500"></i>Stimulus Video
+                    </h4>
+                </div>
+                <div class="video-container aspect-video flex items-center justify-center" id="stimulus-video">
+                    <video id="stimulus-player" class="w-full h-full" controls style="display:none;"></video>
+                    <div id="stimulus-placeholder" class="text-center">
+                        <i class="fas fa-film text-6xl text-gray-300 mb-4"></i>
+                        <p class="text-gray-500">Select a video to start</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Webcam Preview -->
+            <div class="card bg-white p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="font-semibold text-gray-800">
+                        <i class="fas fa-user-circle mr-2 text-blue-500"></i>Your Camera
+                        <span id="recording-indicator" class="ml-3 text-sm text-red-500 font-medium hidden">
+                            <span class="inline-block w-3 h-3 bg-red-500 rounded-full mr-2 animate-pulse"></span>
+                            RECORDING
+                        </span>
+                    </h4>
+                </div>
+                <div class="video-container aspect-video" id="webcam-container">
+                    <video id="webcam" autoplay playsinline class="w-full h-full object-cover"></video>
+                </div>
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+                    <button id="start-btn" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium">
+                        <i class="fas fa-circle"></i>
+                        Start Recording
+                    </button>
+                    <button id="pause-btn" class="bg-yellow-500 text-white inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium hover:bg-yellow-600" disabled>
+                        <i class="fas fa-pause"></i>
+                        Pause
+                    </button>
+                    <button id="stop-btn" class="bg-red-500 text-white inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium hover:bg-red-600" disabled>
+                        <i class="fas fa-stop"></i>
+                        Stop
+                    </button>
+                    <button id="replay-btn" class="bg-gray-500 text-white inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium hover:bg-gray-600" disabled>
+                        <i class="fas fa-redo"></i>
+                        Replay
+                    </button>
+                    <button id="download-btn" class="bg-blue-500 text-white inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium hover:bg-blue-600" disabled>
+                        <i class="fas fa-download"></i>
+                        Download
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Controls and Save -->
+    <section class="card bg-white p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-microphone text-gray-500"></i>
+                    <span class="text-sm text-gray-600">Microphone: On</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-video text-gray-500"></i>
+                    <span class="text-sm text-gray-600">Camera: On</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-clock text-gray-500"></i>
+                    <span class="text-sm text-gray-600 text-xl font-mono font-bold" id="timer">00:00</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="window.location.href='/'" class="px-6 py-3 border border-gray-300 rounded-xl font-medium text-gray-700 hover:bg-gray-50">
+                    Cancel
+                </button>
+                <button onclick="saveSession()" class="btn-primary px-6 py-3 rounded-xl font-medium" disabled id="save-btn">
+                    <i class="fas fa-save mr-2"></i>
+                    Save Session
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comments Section -->
+    <section class="card bg-white p-6">
+        <h4 class="font-semibold text-gray-800 mb-6">
+            <i class="fas fa-comments mr-2 text-emerald-500"></i>Timestamp Comments
+        </h4>
+        <div class="space-y-4" id="comments-section">
+            <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
+                <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-semibold shrink-0">
+                    JD
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="font-medium text-gray-800">John Doe</span>
+                        <span class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded">0:15</span>
+                    </div>
+                    <p class="text-gray-600">Need to practice this sign more</p>
+                </div>
+            </div>
+        </div>
+        <div class="mt-6 flex gap-4">
+            <input type="text" id="comment-input" placeholder="Add a comment at current timestamp..." class="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <button onclick="addComment()" class="btn-primary px-6 py-3 rounded-xl font-medium">
+                <i class="fas fa-paper-plane mr-2"></i>
+                Post
+            </button>
+        </div>
+    </section>
+</div>
+
+<script>
+    let mediaRecorder;
+    let recordedChunks = [];
+    let isRecording = false;
+    let timerInterval;
+    let seconds = 0;
+    let recordedBlob = null;
+
+    async function initWebcam() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+            const webcam = document.getElementById('webcam');
+            webcam.srcObject = stream;
+            return stream;
+        } catch (err) {
+            console.error('Error accessing webcam:', err);
+            showToast('Please allow camera and microphone access!');
+        }
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            seconds++;
+            const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const secs = (seconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer').textContent = `${mins}:${secs}`;
+        }, 1000);
+    }
+
+    function stopTimer() {
+        clearInterval(timerInterval);
+    }
+
+    function resetTimer() {
+        stopTimer();
+        seconds = 0;
+        document.getElementById('timer').textContent = '00:00';
+    }
+
+    function handleFileUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const url = URL.createObjectURL(file);
+            const player = document.getElementById('stimulus-player');
+            const placeholder = document.getElementById('stimulus-placeholder');
+            player.src = url;
+            player.style.display = 'block';
+            placeholder.style.display = 'none';
+            showToast('Video loaded successfully!');
+        }
+    }
+
+    function loadSampleVideo() {
+        const player = document.getElementById('stimulus-player');
+        const placeholder = document.getElementById('stimulus-placeholder');
+        player.src = 'https://www.w3schools.com/html/mov_bbb.mp4';
+        player.style.display = 'block';
+        placeholder.style.display = 'none';
+        showToast('Sample video loaded!');
+    }
+
+    function saveSession() {
+        showToast('Session saved successfully!');
+        setTimeout(() => {
+            window.location.href = '/';
+        }, 1500);
+    }
+
+    function addComment() {
+        const input = document.getElementById('comment-input');
+        const commentText = input.value.trim();
+        if (commentText) {
+            const commentsSection = document.getElementById('comments-section');
+            const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const secs = (seconds % 60).toString().padStart(2, '0');
+            
+            const newComment = document.createElement('div');
+            newComment.className = 'flex items-start gap-4 p-4 bg-gray-50 rounded-xl';
+            newComment.innerHTML = `
+                <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-semibold shrink-0">
+                    JD
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="font-medium text-gray-800">John Doe</span>
+                        <span class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded">${mins}:${secs}</span>
+                    </div>
+                    <p class="text-gray-600">${commentText}</p>
+                </div>
+            `;
+            commentsSection.appendChild(newComment);
+            input.value = '';
+            showToast('Comment added!');
+        }
+    }
+
+    function downloadVideo() {
+        if (recordedBlob) {
+            const url = URL.createObjectURL(recordedBlob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = 'asl-practice-session.webm';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 100);
+            showToast('Download started!');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const stream = await initWebcam();
+        
+        document.getElementById('start-btn').addEventListener('click', () => {
+            recordedChunks = [];
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = (e) => {
+                if (e.data.size > 0) {
+                    recordedChunks.push(e.data);
+                }
+            };
+            mediaRecorder.onstop = () => {
+                recordedBlob = new Blob(recordedChunks, { type: 'video/webm' });
+            };
+            mediaRecorder.start();
+            isRecording = true;
+            startTimer();
+            document.getElementById('recording-indicator').classList.remove('hidden');
+            document.getElementById('start-btn').disabled = true;
+            document.getElementById('pause-btn').disabled = false;
+            document.getElementById('stop-btn').disabled = false;
+            showToast('Recording started!');
+        });
+
+        document.getElementById('pause-btn').addEventListener('click', () => {
+            if (mediaRecorder.state === 'recording') {
+                mediaRecorder.pause();
+                stopTimer();
+                document.getElementById('pause-btn').innerHTML = '<i class="fas fa-play"></i> Resume';
+                showToast('Recording paused!');
+            } else {
+                mediaRecorder.resume();
+                startTimer();
+                document.getElementById('pause-btn').innerHTML = '<i class="fas fa-pause"></i> Pause';
+                showToast('Recording resumed!');
+            }
+        });
+
+        document.getElementById('stop-btn').addEventListener('click', () => {
+            mediaRecorder.stop();
+            isRecording = false;
+            stopTimer();
+            document.getElementById('recording-indicator').classList.add('hidden');
+            document.getElementById('start-btn').disabled = false;
+            document.getElementById('pause-btn').disabled = true;
+            document.getElementById('stop-btn').disabled = true;
+            document.getElementById('replay-btn').disabled = false;
+            document.getElementById('save-btn').disabled = false;
+            document.getElementById('download-btn').disabled = false;
+            showToast('Recording stopped!');
+        });
+
+        document.getElementById('replay-btn').addEventListener('click', () => {
+            recordedBlob = new Blob(recordedChunks, { type: 'video/webm' });
+            const url = URL.createObjectURL(recordedBlob);
+            const webcam = document.getElementById('webcam');
+            webcam.src = url;
+            webcam.loop = true;
+            webcam.play();
+            showToast('Playing recorded video!');
+        });
+
+        document.getElementById('download-btn').addEventListener('click', downloadVideo);
+
+        document.getElementById('comment-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addComment();
+            }
+        });
+    });
+</script>
+{% endblock %}

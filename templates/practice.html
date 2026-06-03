@@ -5,17 +5,22 @@
     <!-- Upload/Link Section -->
     <section class="card bg-white p-8">
         <h3 class="text-xl font-semibold text-gray-800 mb-6">Start New Practice Session</h3>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
             <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-emerald-500 hover:bg-emerald-50 transition-colors cursor-pointer" onclick="document.getElementById('file-input').click()">
                 <input type="file" id="file-input" accept="video/*" class="hidden" onchange="handleFileUpload(event)">
                 <i class="fas fa-cloud-upload-alt text-5xl text-gray-400 mb-4 hover:text-emerald-500"></i>
                 <h4 class="font-semibold text-gray-800 mb-2">Upload Video</h4>
                 <p class="text-sm text-gray-500">MP4, MOV, AVI up to 500MB</p>
             </div>
-            <div class="border-2 border-dashed border-emerald-500 rounded-xl p-8 text-center hover:bg-emerald-50 transition-colors cursor-pointer bg-emerald-50" onclick="loadSampleVideo()">
+            <div class="border-2 border-dashed border-emerald-500 rounded-xl p-8 text-center hover:bg-emerald-50 transition-colors cursor-pointer" onclick="loadSampleVideo()">
                 <i class="fas fa-play-circle text-5xl text-emerald-500 mb-4"></i>
                 <h4 class="font-semibold text-emerald-700 mb-2">Use Sample</h4>
                 <p class="text-sm text-emerald-600">Demo ASL video</p>
+            </div>
+            <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-emerald-500 hover:bg-emerald-50 transition-colors cursor-pointer bg-emerald-50" onclick="loadDemoYouTubeVideo()">
+                <i class="fab fa-youtube text-5xl text-red-600 mb-4"></i>
+                <h4 class="font-semibold text-gray-800 mb-2">Demo Video</h4>
+                <p class="text-sm text-gray-500">YouTube demo</p>
             </div>
             <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-emerald-500 hover:bg-emerald-50 transition-colors cursor-pointer" onclick="showToast('YouTube link feature coming soon!')">
                 <i class="fab fa-youtube text-5xl text-gray-400 mb-4 hover:text-emerald-500"></i>
@@ -31,7 +36,7 @@
     </section>
 
     <!-- Video Players Section -->
-    <section>
+    <section id="practice-section">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <!-- Stimulus Video -->
             <div class="card bg-white p-6">
@@ -41,11 +46,12 @@
                     </h4>
                 </div>
                 <div class="video-container aspect-video flex items-center justify-center" id="stimulus-video">
-                    <video id="stimulus-player" class="w-full h-full" controls style="display:none;"></video>
                     <div id="stimulus-placeholder" class="text-center">
                         <i class="fas fa-film text-6xl text-gray-300 mb-4"></i>
                         <p class="text-gray-500">Select a video to start</p>
                     </div>
+                    <video id="stimulus-player" class="w-full h-full" controls style="display:none;"></video>
+                    <div id="youtube-container" style="display:none;" class="w-full h-full"></div>
                 </div>
             </div>
 
@@ -61,7 +67,7 @@
                     </h4>
                 </div>
                 <div class="video-container aspect-video" id="webcam-container">
-                    <video id="webcam" autoplay playsinline class="w-full h-full object-cover"></video>
+                    <video id="webcam" autoplay playsinline muted class="w-full h-full object-cover"></video>
                 </div>
                 <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
                     <button id="start-btn" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium">
@@ -76,10 +82,6 @@
                         <i class="fas fa-stop"></i>
                         Stop
                     </button>
-                    <button id="replay-btn" class="bg-gray-500 text-white inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium hover:bg-gray-600" disabled>
-                        <i class="fas fa-redo"></i>
-                        Replay
-                    </button>
                     <button id="download-btn" class="bg-blue-500 text-white inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium hover:bg-blue-600" disabled>
                         <i class="fas fa-download"></i>
                         Download
@@ -89,17 +91,57 @@
         </div>
     </section>
 
+    <!-- Playback Section -->
+    <section id="playback-section" style="display:none;">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Original YouTube Video -->
+            <div class="card bg-white p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="font-semibold text-gray-800">
+                        <i class="fas fa-video mr-2 text-emerald-500"></i>Original Demo Video
+                    </h4>
+                </div>
+                <div class="video-container aspect-video" id="playback-stimulus-container">
+                    <div id="playback-youtube-container" class="w-full h-full"></div>
+                    <video id="playback-stimulus-player" class="w-full h-full" controls style="display:none;"></video>
+                </div>
+            </div>
+
+            <!-- Recorded Webcam Video -->
+            <div class="card bg-white p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="font-semibold text-gray-800">
+                        <i class="fas fa-user-circle mr-2 text-blue-500"></i>Your Recording
+                    </h4>
+                </div>
+                <div class="video-container aspect-video">
+                    <video id="playback-webcam" class="w-full h-full" controls autoplay></video>
+                </div>
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+                    <button id="replay-btn" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium">
+                        <i class="fas fa-redo"></i>
+                        Replay
+                    </button>
+                    <button id="back-to-practice-btn" class="bg-gray-500 text-white inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium hover:bg-gray-600">
+                        <i class="fas fa-arrow-left"></i>
+                        Back
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Controls and Save -->
-    <section class="card bg-white p-6">
+    <section id="controls-section" class="card bg-white p-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="flex flex-wrap items-center gap-6">
                 <div class="flex items-center gap-2">
                     <i class="fas fa-microphone text-gray-500"></i>
-                    <span class="text-sm text-gray-600">Microphone: On</span>
+                    <span class="text-sm text-gray-600" id="mic-status">Microphone: Requesting...</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <i class="fas fa-video text-gray-500"></i>
-                    <span class="text-sm text-gray-600">Camera: On</span>
+                    <span class="text-sm text-gray-600" id="cam-status">Camera: Requesting...</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <i class="fas fa-clock text-gray-500"></i>
@@ -154,15 +196,54 @@
     let timerInterval;
     let seconds = 0;
     let recordedBlob = null;
+    let player;
+    let playbackPlayer;
+    let isYouTubeVideo = false;
+    let youtubeVideoId = 'Er8G0UorDjI';
+    let youtubePlaylistId = 'PLbRVUboprdTviemykTR4n1m2R-j6UQpiV';
+    let stream;
+
+    // YouTube IFrame API
+    let tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    let firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    function onYouTubeIframeAPIReady() {
+        // This function will be called when the API is ready
+    }
 
     async function initWebcam() {
         try {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+            stream = await navigator.mediaDevices.getUserMedia({ 
+                video: { 
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 },
+                    facingMode: 'user'
+                }, 
+                audio: true 
+            });
+            
             const webcam = document.getElementById('webcam');
             webcam.srcObject = stream;
+            
+            // Update status indicators
+            document.getElementById('mic-status').textContent = 'Microphone: On';
+            document.getElementById('mic-status').className = 'text-sm text-emerald-600 font-medium';
+            document.getElementById('cam-status').textContent = 'Camera: On';
+            document.getElementById('cam-status').className = 'text-sm text-emerald-600 font-medium';
+            
+            showToast('Camera and microphone ready!');
             return stream;
         } catch (err) {
             console.error('Error accessing webcam:', err);
+            
+            // Update status indicators
+            document.getElementById('mic-status').textContent = 'Microphone: Denied';
+            document.getElementById('mic-status').className = 'text-sm text-red-600 font-medium';
+            document.getElementById('cam-status').textContent = 'Camera: Denied';
+            document.getElementById('cam-status').className = 'text-sm text-red-600 font-medium';
+            
             showToast('Please allow camera and microphone access!');
         }
     }
@@ -189,23 +270,62 @@
     function handleFileUpload(event) {
         const file = event.target.files[0];
         if (file) {
+            isYouTubeVideo = false;
             const url = URL.createObjectURL(file);
-            const player = document.getElementById('stimulus-player');
+            const playerEl = document.getElementById('stimulus-player');
             const placeholder = document.getElementById('stimulus-placeholder');
-            player.src = url;
-            player.style.display = 'block';
+            const youtubeContainer = document.getElementById('youtube-container');
+            
+            youtubeContainer.style.display = 'none';
+            playerEl.style.display = 'block';
             placeholder.style.display = 'none';
+            playerEl.src = url;
             showToast('Video loaded successfully!');
         }
     }
 
     function loadSampleVideo() {
-        const player = document.getElementById('stimulus-player');
+        isYouTubeVideo = false;
+        const playerEl = document.getElementById('stimulus-player');
         const placeholder = document.getElementById('stimulus-placeholder');
-        player.src = 'https://www.w3schools.com/html/mov_bbb.mp4';
-        player.style.display = 'block';
+        const youtubeContainer = document.getElementById('youtube-container');
+        
+        youtubeContainer.style.display = 'none';
+        playerEl.style.display = 'block';
         placeholder.style.display = 'none';
+        playerEl.src = 'https://www.w3schools.com/html/mov_bbb.mp4';
         showToast('Sample video loaded!');
+    }
+
+    function loadDemoYouTubeVideo() {
+        isYouTubeVideo = true;
+        const playerEl = document.getElementById('stimulus-player');
+        const placeholder = document.getElementById('stimulus-placeholder');
+        const youtubeContainer = document.getElementById('youtube-container');
+        
+        playerEl.style.display = 'none';
+        placeholder.style.display = 'none';
+        youtubeContainer.style.display = 'block';
+        
+        if (player) {
+            player.destroy();
+        }
+        
+        player = new YT.Player('youtube-container', {
+            height: '100%',
+            width: '100%',
+            videoId: youtubeVideoId,
+            playerVars: {
+                'playsinline': 1,
+                'rel': 0,
+                'list': youtubePlaylistId
+            },
+            events: {
+                'onReady': (event) => {
+                    showToast('Demo video loaded! Click Start Recording to begin.');
+                }
+            }
+        });
     }
 
     function saveSession() {
@@ -260,12 +380,68 @@
         }
     }
 
-    document.addEventListener('DOMContentLoaded', async () => {
-        const stream = await initWebcam();
+    function showPlayback() {
+        document.getElementById('practice-section').style.display = 'none';
+        document.getElementById('playback-section').style.display = 'block';
         
-        document.getElementById('start-btn').addEventListener('click', () => {
+        const playbackWebcam = document.getElementById('playback-webcam');
+        playbackWebcam.src = URL.createObjectURL(recordedBlob);
+        playbackWebcam.play().catch(err => {
+            console.log('Autoplay blocked for recorded video, user will need to press play');
+        });
+        
+        if (isYouTubeVideo) {
+            if (playbackPlayer) {
+                playbackPlayer.destroy();
+            }
+            document.getElementById('playback-youtube-container').style.display = 'block';
+            document.getElementById('playback-stimulus-player').style.display = 'none';
+            playbackPlayer = new YT.Player('playback-youtube-container', {
+                height: '100%',
+                width: '100%',
+                videoId: youtubeVideoId,
+                playerVars: {
+                    'playsinline': 1,
+                    'rel': 0,
+                    'list': youtubePlaylistId
+                }
+            });
+        } else {
+            document.getElementById('playback-youtube-container').style.display = 'none';
+            document.getElementById('playback-stimulus-player').style.display = 'block';
+            document.getElementById('playback-stimulus-player').src = document.getElementById('stimulus-player').src;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        await initWebcam();
+        
+        document.getElementById('start-btn').addEventListener('click', async () => {
+            if (!stream) {
+                showToast('Please allow camera and microphone access first!');
+                await initWebcam();
+                if (!stream) return;
+            }
+
             recordedChunks = [];
-            mediaRecorder = new MediaRecorder(stream);
+            try {
+                mediaRecorder = new MediaRecorder(stream);
+            } catch (e) {
+                // Try different mime types if default fails
+                let options;
+                if (MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
+                    options = { mimeType: 'video/webm;codecs=vp9' };
+                } else if (MediaRecorder.isTypeSupported('video/webm;codecs=vp8')) {
+                    options = { mimeType: 'video/webm;codecs=vp8' };
+                } else if (MediaRecorder.isTypeSupported('video/webm')) {
+                    options = { mimeType: 'video/webm' };
+                } else {
+                    showToast('MediaRecorder not supported in your browser!');
+                    return;
+                }
+                mediaRecorder = new MediaRecorder(stream, options);
+            }
+            
             mediaRecorder.ondataavailable = (e) => {
                 if (e.data.size > 0) {
                     recordedChunks.push(e.data);
@@ -273,14 +449,37 @@
             };
             mediaRecorder.onstop = () => {
                 recordedBlob = new Blob(recordedChunks, { type: 'video/webm' });
+                showToast('Recording saved successfully!');
             };
             mediaRecorder.start();
+            
             isRecording = true;
+            resetTimer();
             startTimer();
             document.getElementById('recording-indicator').classList.remove('hidden');
             document.getElementById('start-btn').disabled = true;
             document.getElementById('pause-btn').disabled = false;
             document.getElementById('stop-btn').disabled = false;
+            
+            // Try to autoplay YouTube video with retry
+            if (isYouTubeVideo && player) {
+                const tryPlay = () => {
+                    try {
+                        player.seekTo(0);
+                        player.playVideo();
+                    } catch (e) {
+                        setTimeout(tryPlay, 500);
+                    }
+                };
+                setTimeout(tryPlay, 100);
+            } else if (!isYouTubeVideo) {
+                const playerEl = document.getElementById('stimulus-player');
+                playerEl.currentTime = 0;
+                playerEl.play().catch(err => {
+                    showToast('Click play on the stimulus video to start');
+                });
+            }
+            
             showToast('Recording started!');
         });
 
@@ -289,11 +488,25 @@
                 mediaRecorder.pause();
                 stopTimer();
                 document.getElementById('pause-btn').innerHTML = '<i class="fas fa-play"></i> Resume';
+                
+                if (isYouTubeVideo && player && player.pauseVideo) {
+                    player.pauseVideo();
+                } else if (!isYouTubeVideo) {
+                    document.getElementById('stimulus-player').pause();
+                }
+                
                 showToast('Recording paused!');
             } else {
                 mediaRecorder.resume();
                 startTimer();
                 document.getElementById('pause-btn').innerHTML = '<i class="fas fa-pause"></i> Pause';
+                
+                if (isYouTubeVideo && player && player.playVideo) {
+                    player.playVideo();
+                } else if (!isYouTubeVideo) {
+                    document.getElementById('stimulus-player').play().catch(err => {});
+                }
+                
                 showToast('Recording resumed!');
             }
         });
@@ -306,20 +519,17 @@
             document.getElementById('start-btn').disabled = false;
             document.getElementById('pause-btn').disabled = true;
             document.getElementById('stop-btn').disabled = true;
-            document.getElementById('replay-btn').disabled = false;
-            document.getElementById('save-btn').disabled = false;
             document.getElementById('download-btn').disabled = false;
+            document.getElementById('save-btn').disabled = false;
+            
+            if (isYouTubeVideo && player && player.pauseVideo) {
+                player.pauseVideo();
+            } else if (!isYouTubeVideo) {
+                document.getElementById('stimulus-player').pause();
+            }
+            
+            showPlayback();
             showToast('Recording stopped!');
-        });
-
-        document.getElementById('replay-btn').addEventListener('click', () => {
-            recordedBlob = new Blob(recordedChunks, { type: 'video/webm' });
-            const url = URL.createObjectURL(recordedBlob);
-            const webcam = document.getElementById('webcam');
-            webcam.src = url;
-            webcam.loop = true;
-            webcam.play();
-            showToast('Playing recorded video!');
         });
 
         document.getElementById('download-btn').addEventListener('click', downloadVideo);
@@ -328,6 +538,28 @@
             if (e.key === 'Enter') {
                 addComment();
             }
+        });
+
+        document.getElementById('replay-btn').addEventListener('click', () => {
+            const playbackWebcam = document.getElementById('playback-webcam');
+            playbackWebcam.currentTime = 0;
+            playbackWebcam.play().catch(err => {});
+            
+            if (isYouTubeVideo && playbackPlayer && playbackPlayer.seekTo) {
+                playbackPlayer.seekTo(0);
+                playbackPlayer.playVideo();
+            } else if (!isYouTubeVideo) {
+                const playbackStimulusPlayer = document.getElementById('playback-stimulus-player');
+                playbackStimulusPlayer.currentTime = 0;
+                playbackStimulusPlayer.play().catch(err => {});
+            }
+            
+            showToast('Replaying videos!');
+        });
+
+        document.getElementById('back-to-practice-btn').addEventListener('click', () => {
+            document.getElementById('playback-section').style.display = 'none';
+            document.getElementById('practice-section').style.display = 'block';
         });
     });
 </script>

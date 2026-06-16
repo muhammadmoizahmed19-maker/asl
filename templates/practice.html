@@ -293,7 +293,7 @@
         youtubeContainer.style.display = 'none';
         playerEl.style.display = 'block';
         placeholder.style.display = 'none';
-        playerEl.src = 'https://www.w3schools.com/html/mov_bbb.mp4';
+        playerEl.src = 'https://www.youtube.com/watch?v=Er8G0UorDjI&list=PLbRVUboprdTviemykTR4n1m2R-j6UQpiV';
         showToast('Sample video loaded!');
     }
 
@@ -447,10 +447,16 @@
                     recordedChunks.push(e.data);
                 }
             };
-            mediaRecorder.onstop = () => {
-                recordedBlob = new Blob(recordedChunks, { type: 'video/webm' });
-                showToast('Recording saved successfully!');
-            };
+           mediaRecorder.onstop = () => {
+
+    recordedBlob = new Blob(recordedChunks, {
+        type: 'video/webm'
+    });
+
+    showPlayback();
+
+    showToast('Recording saved successfully!');
+};
             mediaRecorder.start();
             
             isRecording = true;
@@ -512,25 +518,34 @@
         });
 
         document.getElementById('stop-btn').addEventListener('click', () => {
-            mediaRecorder.stop();
-            isRecording = false;
-            stopTimer();
-            document.getElementById('recording-indicator').classList.add('hidden');
-            document.getElementById('start-btn').disabled = false;
-            document.getElementById('pause-btn').disabled = true;
-            document.getElementById('stop-btn').disabled = true;
-            document.getElementById('download-btn').disabled = false;
-            document.getElementById('save-btn').disabled = false;
-            
-            if (isYouTubeVideo && player && player.pauseVideo) {
-                player.pauseVideo();
-            } else if (!isYouTubeVideo) {
-                document.getElementById('stimulus-player').pause();
-            }
-            
-            showPlayback();
-            showToast('Recording stopped!');
-        });
+
+    if (!mediaRecorder) {
+        alert("Recorder not initialized!");
+        return;
+    }
+
+    if (mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+    }
+
+    isRecording = false;
+    stopTimer();
+
+    document.getElementById('recording-indicator').classList.add('hidden');
+    document.getElementById('start-btn').disabled = false;
+    document.getElementById('pause-btn').disabled = true;
+    document.getElementById('stop-btn').disabled = true;
+    document.getElementById('download-btn').disabled = false;
+    document.getElementById('save-btn').disabled = false;
+
+    if (isYouTubeVideo && player && player.pauseVideo) {
+        player.pauseVideo();
+    } else if (!isYouTubeVideo) {
+        document.getElementById('stimulus-player').pause();
+    }
+
+    showToast('Recording stopped!');
+});
 
         document.getElementById('download-btn').addEventListener('click', downloadVideo);
 
